@@ -1,0 +1,5 @@
+const message = document.getElementById('auth-message');
+const loginForm = document.getElementById('login-form');
+const registerForm = document.getElementById('register-form');
+if (loginForm) loginForm.addEventListener('submit', async event => { event.preventDefault(); message.textContent = ''; await API.login(document.getElementById('login-identity').value, document.getElementById('login-password').value); localStorage.setItem('agora-session', 'active'); window.location.href = '/index.html'; });
+if (registerForm) registerForm.addEventListener('submit', async event => { event.preventDefault(); message.textContent = ''; const password = document.getElementById('register-password').value; if (password.length < 8) { message.textContent = 'Use at least 8 characters for your password.'; return; } try { await API.register({ displayName: document.getElementById('register-name').value, username: document.getElementById('register-username').value, email: document.getElementById('register-email').value, password }); localStorage.setItem('agora-session', 'active'); window.location.href = '/index.html'; } catch (error) { message.textContent = error.message; } });

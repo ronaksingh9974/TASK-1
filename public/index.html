@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderer | Your social circle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="/index.html"><span class="brand-mark">w</span><span>wanderer</span></a>
+    <label class="search-box"><span aria-hidden="true">⌕</span><input id="feed-search" type="search" placeholder="Search your circle"></label>
+    <nav class="top-actions" aria-label="Primary navigation">
+      <a class="nav-link active" href="/index.html"><span>◈</span><small>Home</small></a>
+      <a class="nav-link" href="/profile.html"><span>◎</span><small>Profile</small></a>
+      <button class="icon-button" id="logout-button" title="Log out">↗</button>
+    </nav>
+  </header>
+
+  <main class="page-grid">
+    <aside class="left-rail">
+      <div class="rail-block rail-intro"><span class="eyebrow">Your circle</span><h1>A little more human.</h1><p>Thoughts, snapshots, and the people who make the everyday interesting.</p></div>
+      <nav class="side-nav">
+        <a class="side-link active" href="/index.html"><span>◈</span> Home <b>12</b></a>
+        <a class="side-link" href="/profile.html"><span>◎</span> Your profile</a>
+      </nav>
+      <div class="rail-note"><span class="status-dot"></span><div><strong>Quiet hours</strong><p>Notifications are paused until 8:00 am.</p></div></div>
+    </aside>
+
+    <section class="feed-column" aria-label="Your feed">
+      <div class="mobile-heading"><span class="eyebrow">Thursday, August 9</span><h1>Good morning, Mira.</h1></div>
+      <section class="composer-panel">
+        <div class="composer-head"><img class="avatar avatar-md" src="https://i.pravatar.cc/100?img=47" alt="Mira Chen"><div><strong>Mira Chen</strong><span>Share something with your circle</span></div><span class="privacy-pill">◉ Circle</span></div>
+        <form id="composer-form"><textarea id="post-content" maxlength="500" placeholder="What is on your mind?" required></textarea><div class="composer-footer"><div class="composer-tools"><button type="button" class="tool-button" title="Add image">▧</button><button type="button" class="tool-button" title="Add feeling">☺</button><span id="character-count">0 / 500</span></div><button class="button button-dark" type="submit">Publish <span>↗</span></button></div></form>
+      </section>
+      <div class="feed-header"><div><span class="eyebrow">Fresh from your circle</span><h2>Latest thoughts</h2></div><button class="sort-button" id="sort-button">Newest first⌄</button></div>
+      <div id="feed-list" class="feed-list"></div>
+    </section>
+
+    <aside class="right-rail">
+      <section class="profile-mini"><div class="cover-shape"></div><img class="avatar avatar-lg profile-mini-avatar" src="https://i.pravatar.cc/120?img=47" alt="Mira Chen"><div class="profile-mini-body"><span class="eyebrow">Your profile</span><h2>Mira Chen <span class="verified">✓</span></h2><p>@mirachen</p><div class="mini-stats"><span><strong>24</strong> posts</span><span><strong>384</strong> followers</span></div><a class="button button-light full-width" href="/profile.html">View profile <span>→</span></a></div></section>
+      <section class="suggestions"><div class="section-heading"><h2>People to follow</h2><a href="#suggestions">View all</a></div><div id="suggestion-list"></div></section>
+      <footer class="site-footer">About · Community · Privacy · Terms<br><span>© 2026 wanderer social</span></footer>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/js/api.js"></script><script src="/js/feed.js"></script>
+</body>
+</html>
